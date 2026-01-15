@@ -23,7 +23,7 @@
             "id": "Microsoft.VisualStudio.Services.Cloud"
         }
     ],    
-    "description": "Azure Pipelines task helper arround taskfile (https://taskfile.dev/) to run Makefile-like tasks in your pipelines.",
+    "description": "Azure Pipelines task helper around taskfile (https://taskfile.dev/) to run Makefile-like tasks in your pipelines.",
     "tags": [
         "makefile",
         "taskfile",
