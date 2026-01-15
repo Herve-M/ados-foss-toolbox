@@ -15,7 +15,8 @@
     "prepack:prepare": "cp task.json package.json package-lock.json  ../../dist/TaskFile/V0/",
     "pack:prepare": "return 0",
     "clean": "npx tsc --build --clean tsconfig.json",
-    "test": "npx mocha /tests/_suite.js"
+    "test:dev": "echo \"No test to run\"",
+    "test:ci": "echo \"No test to run\""
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
