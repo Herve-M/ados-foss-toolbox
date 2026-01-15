@@ -3,6 +3,6 @@
         "**/.azuredevops/**/*.yaml": "azure-pipelines"
     },
     "[azure-pipelines]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "prettier.prettier-vscode"
     },
 }
