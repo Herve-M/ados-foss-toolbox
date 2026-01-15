@@ -23,6 +23,8 @@ stages:
           - template: ${{ parameters.PublisherVariableGroup }}@self
           - name: extensionWorkingDir
             value: "$(System.DefaultWorkingDirectory)/${{ parameters.ExtensionProjectDir }}"
+        workspace:
+          clean: all
         steps:
           - checkout: self
             lfs: true
