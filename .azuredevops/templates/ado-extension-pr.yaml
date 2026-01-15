@@ -27,14 +27,7 @@ stages:
               checkLatest: true
 
           - task: Npm@1
-            displayName: "npm base init"
-            inputs:
-              command: custom
-              verbose: false
-              customCommand: "install npm ci --no-audit --no-progress"
-
-          - task: Npm@1
-            displayName: "Init"
+            displayName: "init:ci"
             inputs:
               command: custom
               verbose: false
@@ -42,7 +35,7 @@ stages:
               customCommand: "run init:ci"
 
           - task: Npm@1
-            displayName: "Build"
+            displayName: "build:ci"
             inputs:
               command: custom
               verbose: false
@@ -50,12 +43,20 @@ stages:
               customCommand: "run build:ci"
 
           - task: Npm@1
-            displayName: "Test"
+            displayName: "test:ci"
             inputs:
               command: custom
               verbose: false
               workingDir: $(extensionWorkingDir)
               customCommand: "run test:ci"
+
+          - task: Npm@1
+            displayName: "pack:prepare"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run pack:prepare"
 
           - task: PackageAzureDevOpsExtension@5
             displayName: "Pack extension"
