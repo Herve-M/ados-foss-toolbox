@@ -24,7 +24,7 @@ stages:
     parameters:
       NodeJsVersionSpec: "$(nodeJsVersionSpec)"
       TfxCliVersionSpec: "$(tfxCliVersionSpec)"
-      PublisherVariableGroup: "variables/ado-marketplace.yaml"
+      PublisherVariableGroup: "../variables/ado-marketplace.yaml"
       ExtensionProjectDir: "src/TaskFileExt"
       ExtensionId: "$(extensionId)"
       ExtensionName: "$(extensionName)"
@@ -33,7 +33,7 @@ stages:
     parameters:
       NodeJsVersionSpec: "$(nodeJsVersionSpec)"
       TfxCliVersionSpec: "$(tfxCliVersionSpec)"
-      PublisherVariableGroup: "variables/ado-marketplace.yaml"
+      PublisherVariableGroup: "../variables/ado-marketplace.yaml"
       ExtensionId: "$(extensionId)"
       ExtensionName: "$(extensionName)"
       PublishVisibility: "publicpreview"
