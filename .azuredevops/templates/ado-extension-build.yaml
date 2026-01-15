@@ -73,7 +73,7 @@ stages:
             inputs:
               rootFolder: "$(extensionWorkingDir)"
               outputPath: "$(Build.ArtifactStagingDirectory)/${{ parameters.ExtensionId }}.vsix"
-              publisherId: "$(PublisherID)"
+              publisherId: ${{ variables.publisherId }}
               extensionId: ${{ parameters.ExtensionId }}
               extensionName: ${{ parameters.ExtensionName }}
               updateTasksVersion: false
@@ -84,4 +84,4 @@ stages:
             displayName: "Internal save VSIX"
             inputs:
               targetPath: "$(Build.ArtifactStagingDirectory)"
-              artifactName: "$(artifactName)"
+              artifactName: ${{ variables.artifactName }}

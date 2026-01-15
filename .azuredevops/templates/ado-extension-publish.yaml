@@ -46,16 +46,16 @@ stages:
           - task: DownloadPipelineArtifact@2
             displayName: "Get VSIX"
             inputs:
-              artifact: "$(artifactName)"
-              path: "$(Pipeline.Workspace)/$(artifactName)"
+              artifact: ${{ variables.artifactName }}
+              path: "$(Pipeline.Workspace)/${{ variables.artifactName }}"
 
           - task: QueryAzureDevOpsExtensionVersion@5
             name: "VersionFromMarket"
             displayName: "Get current path version"
             inputs:
               connectTo: "VsTeam"
-              connectedServiceName: $(connectedServiceName)
-              publisherId: $(PublisherID)
+              connectedServiceName: ${{ variables.connectedServiceName }}
+              publisherId: ${{ variables.publisherId }}
               extensionId: $(ExtensionID)
               extensionTag: "-dev"
               versionAction: "Patch"
@@ -66,10 +66,10 @@ stages:
             displayName: "Publish to Market"
             inputs:
               connectTo: "VsTeam"
-              connectedServiceName: $(connectedServiceName)
+              connectedServiceName: ${{ variables.connectedServiceName }}
               fileType: "vsix"
-              vsixFile: $(Pipeline.Workspace)/$(artifactName)/*.vsix
-              publisherId: $(PublisherID)
+              vsixFile: "$(Pipeline.Workspace)/${{ variables.artifactName }}/*.vsix"
+              publisherId: ${{ variables.publisherId }}
               extensionId: $(ExtensionID)
               extensionName: $(ExtensionName)-DEV
               extensionTag: "-dev"
@@ -77,14 +77,14 @@ stages:
               updateTasksVersion: true
               updateTasksVersionType: "patch"
               extensionVisibility: "privatepreview"
-              shareWith: $(shareToOrganisation)
+              shareWith: ${{ variables.shareToOrganisation }}
               noWaitValidation: true
 
           - task: IsAzureDevOpsExtensionValid@5
             displayName: "Check market ext. validation"
             inputs:
               connectTo: "VsTeam"
-              connectedServiceName: $(connectedServiceName)
+              connectedServiceName: ${{ variables.connectedServiceName }}
               method: "vsix"
               vsixFile: $(PublishToMarket.Extension.OutputPath)
 
@@ -93,7 +93,7 @@ stages:
             inputs:
               publishLocation: pipeline
               targetPath: $(PublishToMarket.Extension.OutputPath)
-              artifact: $(artifactName)-DEV
+              artifact: ${{ variables.artifactName }}-DEV
             condition: succeededOrFailed()
 
   - stage: "publish_release"
@@ -119,29 +119,29 @@ stages:
           - task: DownloadPipelineArtifact@2
             displayName: "Get VSIX"
             inputs:
-              artifact: $(artifactName)
-              path: $(Pipeline.Workspace)/$(artifactName)
+              artifact: ${{ variables.artifactName }}
+              path: "$(Pipeline.Workspace)/${{ variables.artifactName }}"
 
           - task: PublishAzureDevOpsExtension@5
             name: "PublishToMarket"
             displayName: "Publish to Market"
             inputs:
               connectTo: "VsTeam"
-              connectedServiceName: $(connectedServiceName)
+              connectedServiceName: ${{ variables.connectedServiceName }}
               fileType: "vsix"
-              vsixFile: $(Pipeline.Workspace)/$(artifactName)/*.vsix
-              publisherId: $(PublisherID)
+              vsixFile: "$(Pipeline.Workspace)/${{ variables.artifactName }}/*.vsix"
+              publisherId: ${{ variables.publisherId }}
               extensionId: $(ExtensionID)
               updateTasksVersion: false
               extensionVisibility: ${{ parameters.PublishVisibility }}
-              shareWith: $(shareToOrganisation)
+              shareWith: ${{ variables.shareToOrganisation }}
               noWaitValidation: true
 
           - task: IsAzureDevOpsExtensionValid@5
             displayName: "Check market ext. validation"
             inputs:
               connectTo: "VsTeam"
-              connectedServiceName: $(connectedServiceName)
+              connectedServiceName: ${{ variables.connectedServiceName }}
               method: "vsix"
               vsixFile: $(PublishToMarket.Extension.OutputPath)
 
@@ -150,5 +150,5 @@ stages:
             inputs:
               publishLocation: pipeline
               targetPath: $(PublishToMarket.Extension.OutputPath)
-              artifact: $(artifactName)-RELEASE
+              artifact: ${{ variables.artifactName }}-RELEASE
             condition: succeededOrFailed()
