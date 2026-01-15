@@ -1,0 +1,7 @@
+{
+    "recommendations": [
+        "ms-azure-devops.azure-pipelines",
+        "prettier.prettier-vscode",
+        "redhat.vscode-yaml"
+    ]
+}

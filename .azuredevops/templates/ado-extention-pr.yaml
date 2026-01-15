@@ -1,0 +1,66 @@
+parameters:
+  - name: NodeJsVersionSpec
+    type: string
+    default: "20.x"
+  - name: TfxCliVersionSpec
+    type: string
+    default: "0.22.x"
+  - name: ExtensionProjectDir
+    type: string
+
+stages:
+  - stage:
+    jobs:
+      - job:
+        variables:
+          - name: extensionWorkingDir
+            value: "$(System.DefaultWorkingDirectory)/${{ parameters.ExtensionProjectDir }}"
+        steps:
+          - task: NodeTool@0
+            displayName: "Install Node.js"
+            inputs:
+              versionSpec: ${{ parameters.NodeJsVersionSpec }}
+
+          - task: TfxInstaller@5
+            inputs:
+              version: ${{ parameters.TfxCliVersionSpec }}
+              checkLatest: true
+
+          - task: Npm@1
+            displayName: "npm base init"
+            inputs:
+              command: custom
+              verbose: false
+              customCommand: "install npm ci --no-audit --no-progress"
+
+          - task: Npm@1
+            displayName: "Init"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run init:ci"
+
+          - task: Npm@1
+            displayName: "Build"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run build:ci"
+
+          - task: Npm@1
+            displayName: "Test"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run test:ci"
+
+          - task: PackageAzureDevOpsExtension@5
+            displayName: "Pack extension"
+            name: "packageStep"
+            inputs:
+              rootFolder: $(extensionWorkingDir)
+              outputPath: "$(Agent.TempDirectory)/extension-pr.vsix"
+              extensionVisibility: private

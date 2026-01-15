@@ -1,0 +1,152 @@
+parameters:
+  - name: NodeJsVersionSpec
+    type: string
+    default: "20.x"
+  - name: TfxCliVersionSpec
+    type: string
+    default: "0.22.x"
+  - name: PublisherVariableGroup
+    type: string
+    default: ".azuredevops/variables/ado-marketplace.yaml"
+  - name: ExtensionId
+    type: string
+  - name: ExtensionName
+    type: string
+  - name: PublishVisibility
+    type: string
+    default: "default"
+    values:
+      - default
+      - private
+      - privatepreview
+      - publicpreview
+      - public  
+
+stages:
+  - stage: "publish_dev"
+    dependsOn: "build_extension"
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job:
+        variables:
+          - template: ${{ parameters.PublisherVariableGroup }}@self
+        steps:
+          - task: NodeTool@0
+            displayName: "Install NodeJs"
+            inputs:
+              versionSpec: ${{ parameters.NodeJsVersionSpec }}
+              checkLatest: true
+
+          - task: TfxInstaller@5
+            displayName: "Install tfx-cli"
+            inputs:
+              version: ${{ parameters.TfxCliVersionSpec }}
+              checkLatest: true
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "Get VSIX"
+            inputs:
+              artifact: "$(artifactName)"
+              path: "$(Pipeline.Workspace)/$(artifactName)"
+
+          - task: QueryAzureDevOpsExtensionVersion@5
+            name: "VersionFromMarket"
+            displayName: "Get current path version"
+            inputs:
+              connectTo: "VsTeam"
+              connectedServiceName: "$(connectedServiceName)"
+              publisherId: "$(PublisherID)"
+              extensionId: "$(ExtensionID)"
+              extensionTag: "-dev"
+              versionAction: "Patch"
+              extensionVersionOverride: "$(ForcedVersion)"
+
+          - task: PublishAzureDevOpsExtension@5
+            name: "PublishToMarket"
+            displayName: "Publish to Market"
+            inputs:
+              connectTo: "VsTeam"
+              connectedServiceName: "$(connectedServiceName)"
+              fileType: "vsix"
+              vsixFile: "$(Pipeline.Workspace)/$(artifactName)/*.vsix"
+              publisherId: "$(PublisherID)"
+              extensionId: "$(ExtensionID)"
+              extensionName: "$(ExtensionName)-DEV"
+              extensionTag: "-dev"
+              extensionVersion: "$(VersionFromMarket.Extension.Version)"
+              updateTasksVersion: true
+              updateTasksVersionType: "patch"
+              extensionVisibility: "privatepreview"
+              shareWith: "$(shareToOrganisation)"
+              noWaitValidation: true
+
+          - task: IsAzureDevOpsExtensionValid@5
+            displayName: "Check market ext. validation"
+            inputs:
+              connectTo: "VsTeam"
+              connectedServiceName: "$(connectedServiceName)"
+              method: "vsix"
+              vsixFile: "$(PublishToMarket.Extension.OutputPath)"
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Save VSIX"
+            inputs:
+              publishLocation: pipeline
+              targetPath: "$(PublishToMarket.Extension.OutputPath)"
+              artifact: "$(artifactName)-DEV"
+            condition: succeededOrFailed()
+
+  - stage: "publish_release"
+    dependsOn: "build_extension"
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/'))
+    jobs:
+      - job:
+        steps:
+          - task: NodeTool@0
+            displayName: "Install NodeJs"
+            inputs:
+              versionSpec: ${{ parameters.NodeJsVersionSpec }}
+              checkLatest: true
+
+          - task: TfxInstaller@5
+            displayName: "Install tfx-cli"
+            inputs:
+              version: ${{ parameters.TfxCliVersionSpec }}
+              checkLatest: true
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "Get VSIX"
+            inputs:
+              artifact: "$(artifactName)"
+              path: "$(Pipeline.Workspace)/$(artifactName)"
+
+          - task: PublishAzureDevOpsExtension@5
+            name: "PublishToMarket"
+            displayName: "Publish to Market"
+            inputs:
+              connectTo: "VsTeam"
+              connectedServiceName: "$(connectedServiceName)"
+              fileType: "vsix"
+              vsixFile: "$(Pipeline.Workspace)/$(artifactName)/*.vsix"
+              publisherId: "$(PublisherID)"
+              extensionId: "$(ExtensionID)"
+              updateTasksVersion: false
+              extensionVisibility: ${{ parameters.PublishVisibility }}
+              shareWith: "$(shareToOrganisation)"
+              noWaitValidation: true
+
+          - task: IsAzureDevOpsExtensionValid@5
+            displayName: "Check market ext. validation"
+            inputs:
+              connectTo: "VsTeam"
+              connectedServiceName: "$(connectedServiceName)"
+              method: "vsix"
+              vsixFile: "$(PublishToMarket.Extension.OutputPath)"
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Save VSIX"
+            inputs:
+              publishLocation: pipeline
+              targetPath: "$(PublishToMarket.Extension.OutputPath)"
+              artifact: "$(artifactName)-RELEASE"
+            condition: succeededOrFailed()

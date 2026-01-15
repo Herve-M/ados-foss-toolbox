@@ -1,0 +1,22 @@
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+      - releases/*
+  paths:
+    include:
+      - src/TaskFileExt/*
+
+name: taskfile-extensions-pr
+
+pool:
+  vmImage: "ubuntu-latest"
+
+extends:
+  template: .azuredevops/templates/ado-extention-pr.yaml
+  parameters:
+    NodeJsVersionSpec: "20.x"
+    TfxCliVersionSpec: "0.22.x"
+    ExtensionProjectDir: "src/TaskFileExt"
