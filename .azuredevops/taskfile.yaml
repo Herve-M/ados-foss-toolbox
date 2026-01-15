@@ -20,7 +20,7 @@ variables:
   tfxCliVersionSpec: "0.22.x"
 
 stages:
-  - template: .azuredevops/templates/ado-extension-build.yaml
+  - template: templates/ado-extension-build.yaml
     parameters:
       NodeJsVersionSpec: "$(nodeJsVersionSpec)"
       TfxCliVersionSpec: "$(tfxCliVersionSpec)"
@@ -29,7 +29,7 @@ stages:
       ExtensionId: "$(extensionId)"
       ExtensionName: "$(extensionName)"
 
-  - template: .azuredevops/templates/ado-extension-publish.yaml
+  - template: templates/ado-extension-publish.yaml
     parameters:
       NodeJsVersionSpec: "$(nodeJsVersionSpec)"
       TfxCliVersionSpec: "$(tfxCliVersionSpec)"
