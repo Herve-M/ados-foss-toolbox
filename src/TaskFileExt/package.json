@@ -10,7 +10,7 @@
         "build:ci": "npx glob-exec --parallel --foreach \"./*/*/task.json\" -- \"cd {{file.dir}} && npm run build:ci\"",
         "prepack:prepare": "npx glob-exec --parallel --foreach \"./*/*/task.json\" -- \"cd {{file.dir}} && npm run pack:prepare\"",
         "pack:prepare": "npx glob-exec --parallel --foreach \"./dist/*/*/package.json\" -- \"cd {{file.dir}} && npm ci --omit=dev --no-progress --no-audit --no-fund\"",
-        "pack:dev": "npx tfx extension create --manifest-globs vss-extension.json",
+        "pack:dev": "npx tfx extension create --manifests vss-extension.json --overrides-file vss-extension.dev.json",
         "clean": "npx glob-exec --parallel --foreach \"./*/*/tsconfig.json\" -- \"cd {{file.dir}} && npm run clean\"",
         "test:dev": "npx glob-exec --parallel --foreach \"./*/*/task.json\" -- \"cd {{file.dir}} && npm run test:dev\"",
         "test:ci": "npx glob-exec --parallel --foreach \"./*/*/task.json\" -- \"cd {{file.dir}} && npm run test:ci\""
