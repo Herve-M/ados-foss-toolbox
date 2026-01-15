@@ -36,7 +36,7 @@
     ],
     "content": {
         "details": { "path": "README.md" },
-        "license": { "path": "../../LICENSE" }
+        "license": { "path": "LICENSE" }
     },
     "files": [
         {
