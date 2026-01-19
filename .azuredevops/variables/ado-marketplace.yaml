@@ -1,0 +1,5 @@
+variables:
+  publisherId: "herve-matysiak"
+  artifactName: "VSIX"
+  shareToOrganisation: "hmatysiak"
+  connectedServiceName: "VS-MarketPlace"

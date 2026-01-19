@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "**/.azuredevops/**/*.yaml": "azure-pipelines"
+    },
+    "[azure-pipelines]": {
+        "editor.defaultFormatter": "prettier.prettier-vscode"
+    },
+}

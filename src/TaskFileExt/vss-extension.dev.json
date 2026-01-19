@@ -1,0 +1,8 @@
+{
+    "$schema": "https://json.schemastore.org/vss-extension",
+    "manifestVersion": 1,
+    "id": "taskfile-dev",
+    "name": "taskfile-DEV",
+    "version": "0.1.1",
+    "public": false
+}

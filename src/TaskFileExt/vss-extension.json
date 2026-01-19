@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json.schemastore.org/vss-extension",
+    "manifestVersion": 1,
+    "id": "taskfile",
+    "name": "taskfile",
+    "version": "0.1.0",
+    "publisher": "herve-matysiak",
+    "public": true,
+    "repository": {
+        "type": "git",
+        "uri": "https://github.com/Herve-M/ados-foss-toolbox"
+    },
+    "links": {
+        "support": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/discussions" },
+        "repository": { "uri": "https://github.com/Herve-M/ados-foss-toolbox" },
+        "issues": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/issues" } 
+    },
+    "targets": [
+        {
+            "id": "Microsoft.VisualStudio.Services"
+        },
+        {
+            "id": "Microsoft.VisualStudio.Services.Cloud"
+        }
+    ],    
+    "description": "Azure Pipelines task helper around taskfile (https://taskfile.dev/) to run Makefile-like tasks in your pipelines.",
+    "tags": [
+        "makefile",
+        "taskfile",
+        "task-runner",
+        "build-tool",
+        "make"
+    ],
+    "categories": [
+        "Azure Pipelines"
+    ],
+    "content": {
+        "details": { "path": "README.md" },
+        "license": { "path": "LICENSE" }
+    },
+    "files": [
+        {
+            "path": "dist/UseTaskFile/"
+        },
+        {
+            "path": "dist/TaskFile/"
+        }
+    ],
+    "contributions": [
+        {
+            "id": "UseTaskFile",
+            "type": "ms.vss-distributed-task.task",
+            "targets": [
+                "ms.vss-distributed-task.tasks"
+            ],
+            "properties": { "name": "dist/UseTaskFile" }
+        },
+        {
+            "id": "TaskFile",
+            "type": "ms.vss-distributed-task.task",
+            "targets": [
+                "ms.vss-distributed-task.tasks"
+            ],
+            "properties": { "name": "dist/TaskFile" }
+        }
+    ]
+}

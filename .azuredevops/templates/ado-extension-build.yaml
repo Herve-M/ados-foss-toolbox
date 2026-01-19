@@ -1,0 +1,90 @@
+parameters:
+  - name: NodeJsVersionSpec
+    type: string
+    default: "20.x"
+  - name: TfxCliVersionSpec
+    type: string
+    default: "0.22.x"
+  - name: PublisherVariableGroup
+    type: string
+    default: ".azuredevops/variables/ado-marketplace.yaml"
+  - name: ExtensionProjectDir
+    type: string
+  - name: ExtensionId
+    type: string
+  - name: ExtensionName
+    type: string
+
+stages:
+  - stage: build_extension
+    jobs:
+      - job: build_extension_job
+        variables:
+          - template: ${{ parameters.PublisherVariableGroup }}@self
+          - name: extensionWorkingDir
+            value: "$(System.DefaultWorkingDirectory)/${{ parameters.ExtensionProjectDir }}"
+        workspace:
+          clean: all
+        steps:
+          - checkout: self
+            lfs: true
+
+          - task: NodeTool@0
+            displayName: "Install Node.js"
+            inputs:
+              versionSpec: ${{ parameters.NodeJsVersionSpec }}
+
+          - task: TfxInstaller@5
+            inputs:
+              version: ${{ parameters.TfxCliVersionSpec }}
+              checkLatest: true
+
+          - task: Npm@1
+            displayName: "init:ci"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run init:ci"
+
+          - task: Npm@1
+            displayName: "build:ci"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run build:ci"
+
+          - task: Npm@1
+            displayName: "test:ci"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run test:ci"
+
+          - task: Npm@1
+            displayName: "pack:prepare"
+            inputs:
+              command: custom
+              verbose: false
+              workingDir: $(extensionWorkingDir)
+              customCommand: "run pack:prepare"
+
+          - task: PackageAzureDevOpsExtension@5
+            displayName: "Pack VSIX"
+            inputs:
+              rootFolder: "$(extensionWorkingDir)"
+              outputPath: "$(Build.ArtifactStagingDirectory)/${{ parameters.ExtensionId }}.vsix"
+              publisherId: ${{ variables.publisherId }}
+              extensionId: ${{ parameters.ExtensionId }}
+              extensionName: ${{ parameters.ExtensionName }}
+              updateTasksVersion: false
+              extensionVisibility: "private"
+              extensionPricing: "free"
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Internal save VSIX"
+            inputs:
+              targetPath: "$(Build.ArtifactStagingDirectory)"
+              artifactName: ${{ variables.artifactName }}

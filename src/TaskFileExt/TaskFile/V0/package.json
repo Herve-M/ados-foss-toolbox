@@ -1,0 +1,31 @@
+{
+  "name": "taskfile",
+  "version": "0.1.0",
+  "main": "taskfile.js",
+  "author": "MATYSIAK Hervé",
+  "license": "MPL-2.0",
+  "dependencies": {
+    "azure-pipelines-task-lib": "^5.2.5"
+  },
+  "scripts": {
+    "init:dev": "npm install --no-progress --no-fund",
+    "init:ci": "npm ci --no-audit --no-progress --no-fund ",
+    "build:dev": "npx tsc --build tsconfig.json",
+    "build:ci": "npx tsc --build tsconfig.production.json",
+    "prepack:prepare": "cp task.json package.json package-lock.json  ../../dist/TaskFile/V0/",
+    "pack:prepare": "return 0",
+    "clean": "npx tsc --build --clean tsconfig.json",
+    "test:dev": "echo \"No test to run\"",
+    "test:ci": "echo \"No test to run\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@tsconfig/node20": "^20.1.8",
+    "@types/node": "^20.19.29",
+    "eslint": "^9.39.2",
+    "typescript-eslint": "^8.53.0"
+  },
+  "engines": {
+    "node": "~20.19"
+  }
+}
