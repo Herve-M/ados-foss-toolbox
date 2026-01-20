@@ -20,14 +20,14 @@ jobs:
     variables:
       System.Debug: true
     steps:
-      - task: UseTask@0
+      - task: UseTaskFile@0
         continueOnError: true
         inputs:
           version: 'v3.x'
           checkLatest: true
           githubAuthToken: $(GITHUB_TOKEN)
 
-      - task: UseTask@0
+      - task: UseTaskFile@0
         continueOnError: true
         inputs:
           version: 'v3.46.4'
