@@ -1,0 +1,37 @@
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+      - releases/*
+  paths:
+    include:
+      - src/TaskFileExt/*
+
+name: taskfile-extensions-tests
+
+pool:
+  vmImage: "ubuntu-latest"
+
+jobs:
+  - job: Run_Tests
+    displayName: "Run TaskFile Extension Tests"
+    variables:
+      System.Debug: true
+    steps:
+      - task: UseTask@0
+        continueOnError: true
+        inputs:
+          version: 'v3.x'
+          checkLatest: true
+          githubAuthToken: $(GITHUB_TOKEN)
+
+      - task: UseTask@0
+        continueOnError: true
+        inputs:
+          version: 'v3.46.4'
+          githubAuthToken: $(GITHUB_TOKEN)
+
+      
+
