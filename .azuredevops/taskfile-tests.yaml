@@ -21,6 +21,7 @@ jobs:
       System.Debug: true
     steps:
       - task: UseTaskFile@0
+        displayName: "Download latest v3.x"
         continueOnError: true
         inputs:
           version: 'v3.x'
@@ -28,9 +29,27 @@ jobs:
           githubAuthToken: $(GITHUB_TOKEN)
 
       - task: UseTaskFile@0
+        displayName: "Download latest v3.39.x"
+        continueOnError: true
+        inputs:
+          version: 'v3.39.x'
+          checkLatest: true
+          githubAuthToken: $(GITHUB_TOKEN)
+
+      - task: UseTaskFile@0
+        displayName: "Find best local v3.39.x"
+        continueOnError: true
+        inputs:
+          version: 'v3.39.x'
+          checkLatest: false
+          githubAuthToken: $(GITHUB_TOKEN)
+
+      - task: UseTaskFile@0
+        displayName: "Find local v3.46.4"
         continueOnError: true
         inputs:
           version: 'v3.46.4'
+          checkLatest: false
           githubAuthToken: $(GITHUB_TOKEN)
 
       
