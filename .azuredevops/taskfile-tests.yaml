@@ -19,7 +19,7 @@ pool:
       Linux:
         vmImage: 'ubuntu-latest'
       Mac:
-        vmImage: 'macos-latest'
+        vmImage: 'macOS-latest'
   pool:
     vmImage: $(vmImage)
 
