@@ -11,20 +11,18 @@ pr:
 
 name: taskfile-extensions-tests
 
-pool:
-  strategy:
-    matrix:
-      Windows:
-        vmImage: 'windows-latest'
-      Linux:
-        vmImage: 'ubuntu-latest'
-      Mac:
-        vmImage: 'macOS-latest'
-  pool:
-    vmImage: $(vmImage)
-
 jobs:
   - job: Run_Tests
+    strategy:
+      matrix:
+        Windows:
+          vmImage: 'windows-latest'
+        Linux:
+          vmImage: 'ubuntu-latest'
+        Mac:
+          vmImage: 'macOS-latest'
+    pool:
+      vmImage: $(vmImage)
     displayName: "Run TaskFile Extension Tests"
     variables:
       System.Debug: true
