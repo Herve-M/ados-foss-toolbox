@@ -12,7 +12,16 @@ pr:
 name: taskfile-extensions-tests
 
 pool:
-  vmImage: "ubuntu-latest"
+  strategy:
+    matrix:
+      Windows:
+        vmImage: 'windows-latest'
+      Linux:
+        vmImage: 'ubuntu-latest'
+      Mac:
+        vmImage: 'macos-latest'
+  pool:
+    vmImage: $(vmImage)
 
 jobs:
   - job: Run_Tests
