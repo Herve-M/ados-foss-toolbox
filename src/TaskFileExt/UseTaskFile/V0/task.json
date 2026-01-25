@@ -60,7 +60,9 @@
         },
         "settableVariables": {
             "allowed": [
-                "PATH"
+                "PATH",
+                "ToolPath",
+                "ToolVersion"
             ]
         }
     },
