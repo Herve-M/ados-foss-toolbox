@@ -21,7 +21,7 @@
         "Agent"
     ],
     "minimumAgentVersion": "3.227.1",
-    "instanceNameFormat": "task $(command)",
+    "instanceNameFormat": "task $(version)",
     "groups": [],
     "inputs": [
         {
