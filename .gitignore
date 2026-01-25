@@ -142,3 +142,6 @@ vite.config.ts.timestamp-*
 
 # js file
 *.js
+
+# tfx-cli files
+*.vsix
