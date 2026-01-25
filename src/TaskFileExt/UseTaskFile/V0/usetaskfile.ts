@@ -176,7 +176,7 @@ async function run() {
                 'linux': 'task',
                 'freebsd': 'task'
             };
-            const binaryName = binaryNameMap[extContext.Environment.OsPlatform];
+            const binaryName = binaryNameMap[extContext.Environment.OsPlatform] ?? 'task';
 
             toolPath = await toolLib.cacheFile(
                 path.join(tmpExtractPath, binaryName),
