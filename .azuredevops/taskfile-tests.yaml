@@ -7,7 +7,7 @@ pr:
       - releases/*
   paths:
     include:
-      - src/TaskFileExt/*
+      - src/TaskFileExt/**
 
 name: taskfile-extensions-tests
 
