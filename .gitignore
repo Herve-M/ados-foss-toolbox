@@ -145,3 +145,6 @@ vite.config.ts.timestamp-*
 
 # tfx-cli files
 *.vsix
+
+# azure-pipelines-task-lib/* files
+.taskkey
