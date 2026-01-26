@@ -37,7 +37,7 @@ async function run() {
     }
     if(extContext.Settings.Command){
         tool = tool
-            .arg(extContext.Settings.Command);
+            .line(extContext.Settings.Command);
     }
 
     // Execution Control options
@@ -53,7 +53,7 @@ async function run() {
         tool = tool
             .arg("--parallel");
     }
-    if(extContext.Settings.Concurrency != 0) {
+    if(extContext.Settings.Concurrency > 0) {
         tool = tool
             .arg(["--concurrency", extContext.Settings.Concurrency.toString()]);
     }  
@@ -63,11 +63,17 @@ async function run() {
     }
 
     const runReturnCode = await tool
-        .argIf(extContext.Environment.IsDebug == true, '--verbose')
+        .argIf(extContext.Environment.IsDebug === true, '--verbose')
         .arg("--yes")
         .execAsync(toolRunOptions);
 
-    tl.setResult(runReturnCode == 0 ? tl.TaskResult.Succeeded : tl.TaskResult.Failed, `Return code was: ${runReturnCode}`, true);
+    if(runReturnCode != 0){
+        tl.setResult(tl.TaskResult.Failed, `Return code was: ${runReturnCode}`, true);
+    } else {
+        tl.setTaskVariable(ctx.Constants.Output_ToolPath, toolPath, false);
+        tl.setTaskVariable(ctx.Constants.Output_ExitCode, runReturnCode.toString(), false);
+        tl.setResult(tl.TaskResult.Succeeded, `Return code was: ${runReturnCode}`, true);
+    }
 }
 
 void run()

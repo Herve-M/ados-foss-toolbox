@@ -46,7 +46,7 @@
             "label": "Working directory path",
             "defaultValue": "",
             "required": false,
-            "helpMarkDown": "A path to a folder containing global.json. If a path is not specified then the local path on the agent where the source code files are downloaded will be used."
+            "helpMarkDown": "A path to a folder containing Taskfile.yml. If a path is not specified then the local path on the agent where the source code files are downloaded will be used."
         },
         {
             "name": "command",
