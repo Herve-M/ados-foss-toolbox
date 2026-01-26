@@ -1,0 +1,61 @@
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+      - releases/*
+  paths:
+    include:
+      - src/TaskFileExt/**
+
+name: taskfile-extensions-tests
+
+jobs:
+  - job: Run_Tests
+    strategy:
+      matrix:
+        Windows:
+          vmImage: 'windows-latest'
+        Linux:
+          vmImage: 'ubuntu-latest'
+        Mac:
+          vmImage: 'macOS-latest'
+    pool:
+      vmImage: $(vmImage)
+    displayName: "Run TaskFile Extension Tests"
+    variables:
+      System.Debug: true
+    steps:
+      - checkout: none
+
+      - task: UseTaskFile@0
+        displayName: "Download latest v3.x"
+        continueOnError: true
+        inputs:
+          version: 'v3.x'
+          checkLatest: true
+
+      - task: UseTaskFile@0
+        displayName: "Download latest v3.39.x"
+        continueOnError: true
+        inputs:
+          version: 'v3.39.x'
+          checkLatest: true
+
+      - task: UseTaskFile@0
+        displayName: "Find best local v3.39.x"
+        continueOnError: true
+        inputs:
+          version: 'v3.39.x'
+          checkLatest: false
+
+      - task: UseTaskFile@0
+        displayName: "Find local v3.46.4"
+        continueOnError: true
+        inputs:
+          version: 'v3.46.4'
+          checkLatest: false
+
+      
+

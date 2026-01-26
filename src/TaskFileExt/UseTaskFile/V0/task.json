@@ -11,7 +11,7 @@
     "version": {
         "Major": 0,
         "Minor": 1,
-        "Patch": 0
+        "Patch": 13
     },
     "visibility": [
         "Build",
@@ -21,11 +21,51 @@
         "Agent"
     ],
     "minimumAgentVersion": "3.227.1",
-    "instanceNameFormat": "task $(command)",
-    "groups": [
-    ],
+    "instanceNameFormat": "task $(version)",
+    "groups": [],
     "inputs": [
+        {
+            "name": "version",
+            "type": "string",
+            "label": "Version",
+            "defaultValue": "v3.x",
+            "required": false,
+            "helpMarkDown": "Version Spec of the version to use.  Examples: 3.x, 3.47.x"
+        },
+        {
+            "name": "checkLatest",
+            "type": "boolean",
+            "label": "Check for Latest Version",
+            "defaultValue": "false",
+            "required": false,
+            "helpMarkDown": "Always checks online for the latest available version that satisfies the version spec. This is typically false unless you have a specific scenario to always get latest. This will cause it to incur Github API calls and download costs when potentially not necessary, especially with the hosted build pool."
+        }
     ],
+    "outputVariables": [
+        {
+            "name": "ToolPath",
+            "description": "Path to the installed tool"
+        },
+        {
+            "name": "ToolVersion",
+            "description": "Version of the installed tool"
+        }
+    ],
+    "satisfies": [
+        "task"
+    ],
+    "restrictions": {
+        "commands": {
+            "mode": "restricted"
+        },
+        "settableVariables": {
+            "allowed": [
+                "PATH",
+                "ToolPath",
+                "ToolVersion"
+            ]
+        }
+    },
     "execution": {
         "Node20_1": {
             "target": "usetaskfile.js"

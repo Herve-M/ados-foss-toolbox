@@ -1,0 +1,27 @@
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+# https://containers.dev/guide/dependabot
+
+# yaml-language-server: $schema=https://json.schemastore.org/dependabot-2.0.json
+
+version: 2
+updates:
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: monthly
+  - package-ecosystem: "npm"
+    directories: [
+        "/src/TaskFileExt/UseTaskFile/V0",
+        "/src/TaskFileExt/TaskFile/V0"
+      ]
+    schedule:
+      interval: monthly
+    ignore:
+    - dependency-name: "azure-pipelines-task-lib"
+      update-types: [ "version-update:semver-major" ]
+    - dependency-name: "azure-pipelines-tool-lib"
+      update-types: [ "version-update:semver-major" ]
+    - dependency-name: "@types/node"
+      update-types: [ "version-update:semver-major" ]
+    - dependency-name: "semver"
+      update-types: [ "version-update:semver-major" ]
