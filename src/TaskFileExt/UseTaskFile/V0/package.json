@@ -26,7 +26,7 @@
     "@tsconfig/node20": "^20.1.8",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^20.19.29",
+    "@types/node": "^20.19.30",
     "chai": "^6.2.2",
     "eslint": "^9.39.2",
     "mocha": "^11.7.5",
