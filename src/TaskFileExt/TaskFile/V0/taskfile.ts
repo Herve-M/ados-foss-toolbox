@@ -1,3 +1,4 @@
+import * as path from 'path';
 import * as tl from 'azure-pipelines-task-lib/task';
 import * as tr from 'azure-pipelines-task-lib/toolrunner';
 import * as ctx from './common/context';
@@ -27,7 +28,11 @@ async function run() {
         await tl
             .tool(toolPath)
             .line("--list-all")
-            .execAsync(toolRunOptions);
+            .execAsync({
+                cwd: extContext.Settings.TaskfilePath ? path.dirname(extContext.Settings.TaskfilePath) : toolRunOptions.cwd,
+                failOnStdErr: false,
+                ignoreReturnCode: true
+            } as tr.IExecOptions);
     }
 
     // General options
