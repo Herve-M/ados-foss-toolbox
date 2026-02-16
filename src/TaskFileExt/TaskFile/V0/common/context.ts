@@ -68,7 +68,7 @@ export interface ITask {
 
 export async function getExtensionContext(rootDir: string): Promise<IExtensionContext> {
     // Common
-    const isDebug = tl.getVariable(Constants.VarDebug) === 'true';
+    const isDebug = tl.getVariable(Constants.VarDebug) === 'True';
 
     // Environment
     const baseURI = tl.getVariable(Constants.VarCollectionUri)!;
