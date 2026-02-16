@@ -36,6 +36,13 @@ jobs:
           version: 'v3.x'
           checkLatest: true
 
+      - task: TaskFile@0
+        displayName: "Run TaskFile tests"
+        continueOnError: true
+        inputs:
+          taskfile: 'tests/TaskFileExt/Taskfile.yml'
+          command: 'default'
+
       - task: UseTaskFile@0
         displayName: "Download latest v3.39.x"
         continueOnError: true
