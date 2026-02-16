@@ -67,7 +67,7 @@ async function run() {
         .arg("--yes")
         .execAsync(toolRunOptions);
 
-    if(runReturnCode != 0){
+    if(runReturnCode !== 0){
         tl.setResult(tl.TaskResult.Failed, `Return code was: ${runReturnCode}`, true);
     } else {
         tl.setTaskVariable(ctx.Constants.Output_ToolPath, toolPath, false);

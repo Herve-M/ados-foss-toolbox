@@ -38,7 +38,7 @@ const a: ma.TaskLibAnswers = {
             "code": 0,
             "stdout": "Hello, World!",
             "stderr": ""
-        },
+        }
     }
 } as ma.TaskLibAnswers;
 tmr.setAnswers(a);

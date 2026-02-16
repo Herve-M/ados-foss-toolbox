@@ -104,7 +104,7 @@
     "outputVariables": [
         {
             "name": "ToolPath",
-            "description": "Path to the installed tool"
+            "description": "Path to the task tool binary used during execution"
         },
         {
             "name": "ExitCode",
