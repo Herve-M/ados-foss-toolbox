@@ -129,9 +129,23 @@ interface TaskJson {
 }
 
 function getTaskInformation(rootDir: string): ITask {
-    const taskJsonPath = tl.resolve(rootDir, 'task.json');
-    const taskJsonContent = fs.readFileSync(taskJsonPath, 'utf8');
-    const taskJson = JSON.parse(taskJsonContent) as TaskJson;
+    const taskJsonPath = tl.resolve(rootDir, 'task.json');    
+
+    let taskJsonContent: string;
+    try {
+        taskJsonContent = fs.readFileSync(taskJsonPath, 'utf8');
+    } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        throw new Error(`Failed to read task definition file at '${taskJsonPath}': ${message}`);
+    }
+
+    let taskJson: TaskJson;
+    try {
+        taskJson = JSON.parse(taskJsonContent) as TaskJson;
+    } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        throw new Error(`Failed to parse task definition file at '${taskJsonPath}': ${message}`);
+    }
 
     return {
         Name: taskJson.name,
