@@ -93,7 +93,7 @@
         },
         {
             "groupName": "executionControl",
-            "name": "existcode",
+            "name": "exitcode",
             "type": "boolean",
             "label": "Exit code",
             "defaultValue": "false",

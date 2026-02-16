@@ -1,7 +1,7 @@
-import path = require('path');
-import mtr = require('azure-pipelines-task-lib/mock-toolrunner')
-import ma = require('azure-pipelines-task-lib/mock-answer');
-import tmrm = require('azure-pipelines-task-lib/mock-run');
+import path from 'path';
+import * as mtr from 'azure-pipelines-task-lib/mock-toolrunner';
+import * as ma from 'azure-pipelines-task-lib/mock-answer';
+import * as tmrm from 'azure-pipelines-task-lib/mock-run';
 
 const taskPath = path.join(__dirname, '..', 'taskfile.js');
 const  tmr: tmrm.TaskMockRunner = new tmrm.TaskMockRunner(taskPath);
@@ -16,7 +16,7 @@ tmr.registerMock('os', {
   arch: () => 'x64',
 });
 
-const a: ma.TaskLibAnswers = <ma.TaskLibAnswers>{
+const a: ma.TaskLibAnswers = {
     "which": {
         "task": "/usr/bin/task"
     },
@@ -40,7 +40,7 @@ const a: ma.TaskLibAnswers = <ma.TaskLibAnswers>{
             "stderr": ""
         },
     }
-}
+} as ma.TaskLibAnswers;
 tmr.setAnswers(a);
 
 tmr.run();

@@ -24,7 +24,7 @@ describe('TaskFile suite', function () {
             const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp, tptask);
             await tr.runAsync();
     
-            assert.equal(tr.succeeded, true, 'should have succeed');
+            assert.equal(tr.succeeded, true, 'should have succeeded');
         });
         
 
@@ -41,7 +41,7 @@ describe('TaskFile suite', function () {
             const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp, tptask);
             await tr.runAsync();
     
-            assert.equal(tr.succeeded, true, 'should have succeed');
+            assert.equal(tr.succeeded, true, 'should have succeeded');
         });
 
         it('should succeed with basic inputs, with debug, for macos', async function() {
@@ -57,7 +57,7 @@ describe('TaskFile suite', function () {
             const tr: ttm.MockTestRunner = new ttm.MockTestRunner(tp, tptask);
             await tr.runAsync();
     
-            assert.equal(tr.succeeded, true, 'should have succeed');
+            assert.equal(tr.succeeded, true, 'should have succeeded');
         });
     });
 });
