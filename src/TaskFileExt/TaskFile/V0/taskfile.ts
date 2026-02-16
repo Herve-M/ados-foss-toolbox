@@ -5,9 +5,9 @@ import * as ctx from './common/context';
 async function run() {
     const extContext = await ctx.getExtensionContext(tl.resolve(__dirname));
 
-    let toolRunOptions: tr.IExecOptions = {
+    const toolRunOptions: tr.IExecOptions = {
         cwd: extContext.Settings.WorkingDirectoryPath == null ? 
-            extContext.Environment.RepositoryPath : extContext.Settings.WorkingDirectoryPath 
+            extContext.Environment.RepositoryPath : extContext.Settings.WorkingDirectoryPath
     };
 
     const toolPath: string = tl.which(extContext.Settings.BinaryName, true);

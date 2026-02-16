@@ -68,7 +68,7 @@ export interface ITask {
 
 export async function getExtensionContext(rootDir: string): Promise<IExtensionContext> {
     // Common
-    const isDebug = tl.getVariable(Constants.VarDebug) == 'True';
+    const isDebug = tl.getVariable(Constants.VarDebug)?.localeCompare('true', undefined, { sensitivity: 'base' }) === 0;
 
     // Environment
     const baseURI = tl.getVariable(Constants.VarCollectionUri)!;
