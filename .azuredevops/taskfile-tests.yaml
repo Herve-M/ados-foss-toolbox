@@ -27,7 +27,8 @@ jobs:
     variables:
       System.Debug: true
     steps:
-      - checkout: none
+      - checkout: self
+        clean: true
 
       - task: UseTaskFile@0
         displayName: "Download latest v3.x"
