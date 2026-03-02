@@ -27,7 +27,8 @@ jobs:
     variables:
       System.Debug: true
     steps:
-      - checkout: none
+      - checkout: self
+        clean: true
 
       - task: UseTaskFile@0
         displayName: "Download latest v3.x"
@@ -35,6 +36,13 @@ jobs:
         inputs:
           version: 'v3.x'
           checkLatest: true
+
+      - task: TaskFileCLI@0
+        displayName: "Run TaskFile tests"
+        continueOnError: true
+        inputs:
+          taskfile: 'tests/TaskFileExt/Taskfile.yml'
+          command: 'default'
 
       - task: UseTaskFile@0
         displayName: "Download latest v3.39.x"

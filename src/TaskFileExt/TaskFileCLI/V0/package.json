@@ -12,7 +12,7 @@
     "init:ci": "npm ci --no-audit --no-progress --no-fund ",
     "build:dev": "npx tsc --build tsconfig.json",
     "build:ci": "npx tsc --build tsconfig.production.json",
-    "prepack:prepare": "cp task.json package.json package-lock.json  ../../dist/TaskFile/V0/",
+    "prepack:prepare": "cp task.json package.json package-lock.json icon.png ../../dist/TaskFileCLI/V0/",
     "pack:prepare": "return 0",
     "clean": "npx tsc --build --clean tsconfig.json",
     "test:dev": "echo \"No test to run\"",
@@ -21,8 +21,10 @@
   "devDependencies": {
     "@eslint/js": "^9.39.2",
     "@tsconfig/node20": "^20.1.8",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^20.19.29",
     "eslint": "^9.39.2",
+    "mocha": "^11.7.5",
     "typescript-eslint": "^8.53.0"
   },
   "engines": {

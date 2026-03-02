@@ -6,6 +6,9 @@
     "version": "0.1.0",
     "publisher": "herve-matysiak",
     "public": true,
+    "icons": {
+        "default": "logo.png"
+    },
     "repository": {
         "type": "git",
         "uri": "https://github.com/Herve-M/ados-foss-toolbox"
@@ -13,7 +16,8 @@
     "links": {
         "support": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/discussions" },
         "repository": { "uri": "https://github.com/Herve-M/ados-foss-toolbox" },
-        "issues": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/issues" } 
+        "issues": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/issues" },
+        "license": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/blob/main/src/TaskFileExt/LICENSE" }
     },
     "targets": [
         {
@@ -40,7 +44,11 @@
             "path": "dist/UseTaskFile/"
         },
         {
-            "path": "dist/TaskFile/"
+            "path": "dist/TaskFileCLI/"
+        },
+        {
+            "path": "logo.png",
+            "addressable": true
         }
     ],
     "contributions": [
@@ -53,12 +61,12 @@
             "properties": { "name": "dist/UseTaskFile" }
         },
         {
-            "id": "TaskFile",
+            "id": "TaskFileCLI",
             "type": "ms.vss-distributed-task.task",
             "targets": [
                 "ms.vss-distributed-task.tasks"
             ],
-            "properties": { "name": "dist/TaskFile" }
+            "properties": { "name": "dist/TaskFileCLI" }
         }
     ]
 }
