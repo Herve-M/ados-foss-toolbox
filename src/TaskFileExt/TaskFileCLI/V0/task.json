@@ -1,7 +1,7 @@
 {
     "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
     "id": "02a8c565-d707-404c-afbe-a8982525504d",
-    "name": "TaskFile",
+    "name": "TaskFileCLI",
     "friendlyName": "task",
     "description": "Run `task`",
     "helpMarkDown": "",
@@ -11,7 +11,7 @@
     "version": {
         "Major": 0,
         "Minor": 1,
-        "Patch": 5
+        "Patch": 6
     },
     "visibility": [
         "Build",

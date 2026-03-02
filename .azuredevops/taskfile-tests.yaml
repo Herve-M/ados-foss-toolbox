@@ -37,7 +37,7 @@ jobs:
           version: 'v3.x'
           checkLatest: true
 
-      - task: TaskFile@0
+      - task: TaskFileCLI@0
         displayName: "Run TaskFile tests"
         continueOnError: true
         inputs:
