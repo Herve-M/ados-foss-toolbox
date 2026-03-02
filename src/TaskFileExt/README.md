@@ -39,7 +39,7 @@ steps:
 
 ### `UseTaskFile`
 
-Installs the `task` CLI and makes it available in `PATH`, using official [azure-pipelines-tool-lib/Toll Install](https://github.com/microsoft/azure-pipelines-tool-lib/blob/master/docs/overview.md) to use agent tool cache efficiently.
+Installs the `task` CLI and makes it available in `PATH`, using official [azure-pipelines-tool-lib/Tool Installers](https://github.com/microsoft/azure-pipelines-tool-lib/blob/master/docs/overview.md) to use agent tool cache efficiently.
 
 Parameters:
 
