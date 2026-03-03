@@ -9,13 +9,24 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+      timezone: "Asia/Ho_Chi_Minh"
+    commit-message:
+      prefix: "build"
+      include: "scope"
   - package-ecosystem: "npm"
     directories: [
         "/src/TaskFileExt/UseTaskFile/V0",
-        "/src/TaskFileExt/TaskFile/V0"
+        "/src/TaskFileExt/TaskFileCLI/V0"
       ]
     schedule:
       interval: monthly
+      timezone: "Asia/Ho_Chi_Minh"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    groups:
+      monorepo-dependencies:
+        group-by: dependency-name
     ignore:
     - dependency-name: "azure-pipelines-task-lib"
       update-types: [ "version-update:semver-major" ]

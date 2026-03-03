@@ -5,6 +5,7 @@ pr:
     include:
       - main
       - releases/*
+      - dependabot/*
   paths:
     include:
       - src/TaskFileExt/*
