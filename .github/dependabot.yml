@@ -16,7 +16,7 @@ updates:
   - package-ecosystem: "npm"
     directories: [
         "/src/TaskFileExt/UseTaskFile/V0",
-        "/src/TaskFileExt/TaskFile/V0"
+        "/src/TaskFileExt/TaskFileCLI/V0"
       ]
     schedule:
       interval: monthly
