@@ -1,0 +1,38 @@
+{
+  "name": "useoasdiff",
+  "version": "0.1.0",
+  "main": "useoasdiff.js",
+  "author": "MATYSIAK Hervé",
+  "license": "MPL-2.0",
+  "dependencies": {
+    "@octokit/rest": "^22.0.1",
+    "azure-pipelines-task-lib": "^5.2.7",
+    "azure-pipelines-tool-lib": "^2.0.10",
+    "semver": "^5.7.2"
+  },
+  "scripts": {
+    "init:dev": "npm install --no-progress --no-fund",
+    "init:ci": "npm ci --no-audit --no-progress --no-fund ",
+    "build:dev": "npx tsc --build tsconfig.json",
+    "build:ci": "npx tsc --build tsconfig.production.json",
+    "prepack:prepare": "cp task.json package.json package-lock.json icon.png ../../dist/UseOasdiff/V0/",
+    "pack:prepare": "return 0",
+    "clean": "npx tsc --build --clean tsconfig.json",
+    "test:dev": "echo \"No test to run\"",
+    "test:ci": "echo \"No test to run\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@tsconfig/node20": "^20.1.8",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.35",
+    "chai": "^6.2.2",
+    "eslint": "^9.39.2",
+    "mocha": "^11.7.5",
+    "typescript-eslint": "^8.53.0"
+  },
+  "engines": {
+    "node": "~20.19"
+  }
+}

@@ -1,0 +1,109 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+    "id": "a5f8c1b2-e4d7-4f9a-b1c2-d3e5f7a9b1c3",
+    "name": "OasdiffCLI",
+    "friendlyName": "oasdiff",
+    "description": "Run `oasdiff`",
+    "helpMarkDown": "",
+    "category": "Utility",
+    "author": "MATYSIAK Hervé",
+    "preview": true,
+    "version": {
+        "Major": 0,
+        "Minor": 1,
+        "Patch": 0
+    },
+    "visibility": [
+        "Build",
+        "Release"
+    ],
+    "runsOn": [
+        "Agent"
+    ],
+    "minimumAgentVersion": "3.227.1",
+    "instanceNameFormat": "oasdiff $(command)",
+    "inputs": [
+        {
+            "name": "command",
+            "type": "string",
+            "label": "Command",
+            "required": true,
+            "helpMarkDown": "The oasdiff command to run (e.g., 'diff', 'breaking')."
+        },
+        {
+            "name": "baseSpecPath",
+            "type": "filePath",
+            "label": "Base OpenAPI Spec",
+            "required": true,
+            "helpMarkDown": "Path or URL to the base OpenAPI specification file."
+        },
+        {
+            "name": "revisionSpecPath",
+            "type": "filePath",
+            "label": "Revision OpenAPI Spec",
+            "required": true,
+            "helpMarkDown": "Path or URL to the revision OpenAPI specification file."
+        },
+        {
+            "name": "outputFormat",
+            "type": "string",
+            "label": "Output Format",
+            "required": false,
+            "defaultValue": "yaml",
+            "helpMarkDown": "Output format: json, yaml, html, markdown, etc."
+        },
+        {
+            "name": "outputFile",
+            "type": "filePath",
+            "label": "Output File",
+            "required": false,
+            "helpMarkDown": "Path to write the diff report to (optional)."
+        },
+        {
+            "name": "failOnDiff",
+            "type": "boolean",
+            "label": "Fail on Differences",
+            "required": false,
+            "defaultValue": "false",
+            "helpMarkDown": "Exit with error code if differences are found."
+        },
+        {
+            "name": "excludeElements",
+            "type": "string",
+            "label": "Exclude Elements",
+            "required": false,
+            "helpMarkDown": "Comma-separated list of paths to exclude from the diff."
+        }
+    ],
+    "outputVariables": [
+        {
+            "name": "ToolPath",
+            "description": "Path to the oasdiff tool binary used during execution"
+        },
+        {
+            "name": "ExitCode",
+            "description": "Exit code of the oasdiff execution"
+        },
+        {
+            "name": "ReportPath",
+            "description": "Path to the generated diff report (if output file was specified)"
+        }
+    ],
+    "restrictions": {
+        "commands": {
+            "mode": "restricted"
+        },
+        "settableVariables": {
+            "allowed": [
+                "ToolPath",
+                "ExitCode",
+                "ReportPath"
+            ]
+        }
+    },
+    "execution": {
+        "Node20_1": {
+            "target": "oasdiffcli.js"
+        }
+    }
+}

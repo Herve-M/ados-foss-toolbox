@@ -1,0 +1,72 @@
+{
+    "$schema": "https://json.schemastore.org/vss-extension",
+    "manifestVersion": 1,
+    "id": "oasdiff",
+    "name": "oasdiff",
+    "version": "0.1.0",
+    "publisher": "herve-matysiak",
+    "public": true,
+    "icons": {
+        "default": "logo.png"
+    },
+    "repository": {
+        "type": "git",
+        "uri": "https://github.com/Herve-M/ados-foss-toolbox"
+    },
+    "links": {
+        "support": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/discussions" },
+        "repository": { "uri": "https://github.com/Herve-M/ados-foss-toolbox" },
+        "issues": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/issues" },
+        "license": { "uri": "https://github.com/Herve-M/ados-foss-toolbox/blob/main/src/OasdiffExt/LICENSE" }
+    },
+    "targets": [
+        {
+            "id": "Microsoft.VisualStudio.Services"
+        }
+    ],    
+    "description": "Azure Pipelines task helper around oasdiff (https://github.com/oasdiff/oasdiff) to detect breaking changes in OpenAPI specifications.",
+    "tags": [
+        "openapi",
+        "oasdiff",
+        "api-diff",
+        "breaking-changes",
+        "specification-comparison"
+    ],
+    "categories": [
+        "Azure Pipelines"
+    ],
+    "content": {
+        "details": { "path": "README.md" },
+        "license": { "path": "LICENSE" }
+    },
+    "files": [
+        {
+            "path": "dist/UseOasdiff/"
+        },
+        {
+            "path": "dist/OasdiffCLI/"
+        },
+        {
+            "path": "logo.png",
+            "addressable": true
+        }
+    ],
+    "contributions": [
+        {
+            "id": "UseOasdiff",
+            "type": "ms.vss-distributed-task.task",
+            "targets": [
+                "ms.vss-distributed-task.tasks"
+            ],
+            "properties": { "name": "dist/UseOasdiff" }
+        },
+        {
+            "id": "OasdiffCLI",
+            "type": "ms.vss-distributed-task.task",
+            "targets": [
+                "ms.vss-distributed-task.tasks"
+            ],
+            "properties": { "name": "dist/OasdiffCLI" }
+        }
+    ]
+}
