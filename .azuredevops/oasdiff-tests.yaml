@@ -1,0 +1,69 @@
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+      - releases/*
+  paths:
+    include:
+      - src/OasdiffExt/**
+
+name: oasdiff-extensions-tests
+
+jobs:
+  - job: Run_Tests
+    strategy:
+      matrix:
+        Windows:
+          vmImage: 'windows-latest'
+        Linux:
+          vmImage: 'ubuntu-latest'
+        Mac:
+          vmImage: 'macOS-latest'
+    pool:
+      vmImage: $(vmImage)
+    displayName: "Run Oasdiff Extension Tests"
+    variables:
+      System.Debug: true
+    steps:
+      - checkout: self
+        clean: true
+
+      - task: UseOasdiff@0
+        displayName: "Download latest v3.x"
+        continueOnError: true
+        inputs:
+          version: 'v1.x'
+          checkLatest: true
+
+      - task: OasdiffCLI@0
+        displayName: "Run Oasdiff Extension tests"
+        continueOnError: true
+        inputs:
+          taskfile: 'tests/OasdiffExt/Taskfile.yml'
+          command: 'default'
+
+      - task: UseOasdiff@0
+        displayName: "Download latest v1.x"
+        continueOnError: true
+        inputs:
+          version: 'v1.11.x'
+          checkLatest: true
+
+      - task: UseOasdiff@0
+        displayName: "Find best local v1.11.x"
+        continueOnError: true
+        inputs:
+          version: 'v1.11.x'
+          checkLatest: false
+
+      - task: UseOasdiff@0
+        displayName: "Find local v1.11.4"
+        continueOnError: true
+        inputs:
+          version: 'v1.11.4'
+          checkLatest: false
+
+      
+

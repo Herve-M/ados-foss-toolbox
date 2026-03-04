@@ -1,0 +1,23 @@
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+      - releases/*
+      - dependabot/*
+  paths:
+    include:
+      - src/OasdiffExt/*
+
+name: oasdiff-extensions-pr
+
+pool:
+  vmImage: "ubuntu-latest"
+
+extends:
+  template: templates/ado-extension-pr.yaml
+  parameters:
+    NodeJsVersionSpec: "20.x"
+    TfxCliVersionSpec: "0.22.x"
+    ExtensionProjectDir: "src/OasdiffExt"
