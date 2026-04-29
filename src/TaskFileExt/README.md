@@ -1,6 +1,6 @@
 # Task - The Modern Task Runner for Azure DevOps
 
-This extension provides 2 Azure DevOps tasks:
+This Azure Pipelines extension provides task around [task](https://taskfile.dev/):
 
 - `UseTaskFile`: Install `task` on the agent.
 - `TaskFileCLI`: Run one or more tasks from your `Taskfile.yml`.
@@ -40,6 +40,11 @@ steps:
 ### `UseTaskFile`
 
 Installs the `task` CLI and makes it available in `PATH`, using official [azure-pipelines-tool-lib/Tool Installers](https://github.com/microsoft/azure-pipelines-tool-lib/blob/master/docs/overview.md) to use agent tool cache efficiently.
+
+Tool cache path for this extension: 
+- Windows: `C:\hostedtoolcache\windows\TaskFile\{version}\{platform}`
+- Ubuntu: `/opt/hostedtoolcache/TaskFile/{version}/platform}`
+- MacOs: `/Users/runner/hostedtoolcache/TaskFile/{version}/platform}`
 
 Parameters:
 

@@ -1,12 +1,27 @@
 # oasdiff Azure Pipelines Extension
 
-This Azure Pipelines extension provides task automation around [oasdiff](https://github.com/oasdiff/oasdiff) - a command-line tool to detect breaking changes in OpenAPI specifications.
+This Azure Pipelines extension provides task around [oasdiff](https://github.com/oasdiff/oasdiff): 
+
+- `UseOasdiff`: Install `oasdiff` on the agent.
+- `OasdiffCLI`: Run oasdiff
+
+## Disclaimer
+
+> [!WARNING]
+>
+> - ⚠️ The project is still under development.
+> - ⚠️ Expect breaking changes until v1.
 
 ## Tasks
 
 ### UseOasdiff
 
 Installs and caches the `oasdiff` CLI tool and makes it available in `PATH`, using official [azure-pipelines-tool-lib/Tool Installers](https://github.com/microsoft/azure-pipelines-tool-lib/blob/master/docs/overview.md) to use agent tool cache efficiently.
+
+Tool cache path for this extension: 
+- Windows: `C:\hostedtoolcache\windows\Oasdiff\{version}\{platform}`
+- Ubuntu: `/opt/hostedtoolcache/Oasdiff/{version}/platform}`
+- MacOs: `/Users/runner/hostedtoolcache/Oasdiff/{version}/platform}`
 
 **Inputs:**
 - `version` (optional, default: `v3.x`) - Version specification (e.g., `v1.x`, `v1.2.3`)
@@ -18,7 +33,7 @@ Installs and caches the `oasdiff` CLI tool and makes it available in `PATH`, usi
 
 ### OasdiffCLI
 
-Executes oasdiff commands to compare OpenAPI specifications.
+Executes oasdiff command arround an/multiple OpenAPI specifications.
 
 **Inputs:**
 - `command` (required) - Command to run (`diff`, `breaking`, `changelog`)
@@ -33,6 +48,40 @@ Executes oasdiff commands to compare OpenAPI specifications.
 - `ToolPath` - Path to the `oasdiff` binary used
 - `ExitCode` - Exit code from the command execution
 - `ReportPath` - Path to the generated report (if `outputFile` specified)
+
+#### Exposed cli parameters
+
+| Flag                         | `breaking` | `diff` | `changelog` | `exposed`            |
+| ---------------------------- | ---------- | ------ | ----------- | -------------------- |
+| `--allow-external-refs`      | ✅          | ✅      | ✅           | ❌                    |
+| `--attributes`               | ✅          | ❌      | ✅           | ❌                    |
+| `--case-insensitive-headers` | ✅          | ✅      | ✅           | ❌                    |
+| `--color`                    | ✅          | ❌      | ✅           | ❌                    |
+| `--composed`                 | ✅          | ✅      | ✅           | ❌                    |
+| `--deprecation-days-beta`    | ✅          | ❌      | ✅           | ❌                    |
+| `--deprecation-days-stable`  | ✅          | ❌      | ✅           | ❌                    |
+| `--err-ignore`               | ✅          | ❌      | ✅           | ❌                    |
+| `--exclude-elements`         | ❌          | ✅      | ❌           | ✅                    |
+| `--exclude-extensions`       | ✅          | ✅      | ✅           | ✅                    |
+| `--fail-on`                  | ✅          | ❌      | ✅           | ✅                    |
+| `--fail-on-diff`             | ❌          | ✅      | ❌           | ✅ (as `failOnError`) |
+| `--filter-extension`         | ✅          | ✅      | ✅           | ❌                    |
+| `--flatten-allof`            | ✅          | ✅      | ✅           | ❌                    |
+| `--flatten-params`           | ✅          | ✅      | ✅           | ❌                    |
+| `--format`                   | ✅          | ✅      | ✅           | ✅                    |
+| `--help`                     | ✅          | ✅      | ✅           | ❌                    |
+| `--include-path-params`      | ✅          | ✅      | ✅           | ❌                    |
+| `--lang`                     | ✅          | ❌      | ✅           | ❌                    |
+| `--level`                    | ❌          | ❌      | ✅           | ❌                    |
+| `--match-path`               | ✅          | ✅      | ✅           | ❌                    |
+| `--prefix-base`              | ✅          | ✅      | ✅           | ❌                    |
+| `--prefix-revision`          | ✅          | ✅      | ✅           | ❌                    |
+| `--severity-levels`          | ✅          | ❌      | ✅           | ❌                    |
+| `--strip-prefix-base`        | ✅          | ✅      | ✅           | ❌                    |
+| `--strip-prefix-revision`    | ✅          | ✅      | ✅           | ❌                    |
+| `--template`                 | ✅          | ❌      | ✅           | ❌                    |
+| `--unmatch-path`             | ✅          | ✅      | ✅           | ❌                    |
+| `--warn-ignore`              | ✅          | ❌      | ✅           | ❌                    |
 
 ## Usage Example
 
