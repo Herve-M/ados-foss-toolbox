@@ -23,11 +23,13 @@ Tool cache path for this extension:
 - Ubuntu: `/opt/hostedtoolcache/Oasdiff/{version}/{arch}`
 - macOS: `/Users/runner/hostedtoolcache/Oasdiff/{version}/{arch}`
 
-**Inputs:**
+Parameters:
+
+- `gitHubConnection` (string): Service connection for GitHub
 - `version` (optional, default: `v1.x`) - Version specification (e.g., `v1.x`, `v1.2.3`)
 - `checkLatest` (optional, default: `false`) - Always check for the latest available version
 
-**Outputs:**
+Outputs:
 - `ToolPath` - Full path to the installed `oasdiff` binary
 - `ToolVersion` - Version of the installed tool
 
@@ -35,7 +37,7 @@ Tool cache path for this extension:
 
 Executes oasdiff command around an/multiple OpenAPI specifications.
 
-**Inputs:**
+Parameters:
 - `command` (required) - Command to run (`diff`, `breaking`, `changelog`)
 - `baseSpecPath` (required) - Path or URL to the base/old OpenAPI specification
 - `revisionSpecPath` (required) - Path or URL to the revision/new OpenAPI specification
@@ -44,7 +46,7 @@ Executes oasdiff command around an/multiple OpenAPI specifications.
 - `failOnError` (optional, default: `false`) - Exit with error code if differences detected
 - `excludeElements` (optional) - Comma-separated list of elements to exclude from the diff
 
-**Outputs:**
+Outputs:
 - `ToolPath` - Path to the `oasdiff` binary used
 - `ExitCode` - Exit code from the command execution
 - `ReportPath` - Path to the generated report (if `outputFile` specified)

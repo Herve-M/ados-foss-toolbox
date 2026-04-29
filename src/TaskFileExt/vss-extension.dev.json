@@ -3,6 +3,6 @@
     "manifestVersion": 1,
     "id": "taskfile-dev",
     "name": "taskfile-DEV",
-    "version": "0.1.32",
+    "version": "0.1.33",
     "public": false
 }
