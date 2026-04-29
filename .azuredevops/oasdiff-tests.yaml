@@ -42,27 +42,27 @@ jobs:
         continueOnError: true
         inputs:
           command: 'diff'
-          baseSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml
-          revisionSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml
-          failOnDiff: true
+          baseSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml'
+          revisionSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml'
+          failOnError: true
 
       - task: OasdiffCLI@0
         displayName: "Run Oasdiff breaking tests"
         continueOnError: true
         inputs:
           command: 'breaking'
-          baseSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml
-          revisionSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml
-          failOnDiff: true
+          baseSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml'
+          revisionSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml'
+          failOnError: true
 
       - task: OasdiffCLI@0
         displayName: "Run Oasdiff changelog tests"
         continueOnError: true
         inputs:
           command: 'changelog'
-          baseSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml
-          revisionSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml
-          failOnDiff: true
+          baseSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml'
+          revisionSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml'
+          failOnError: true
 
       - task: UseOasdiff@0
         displayName: "Download latest v1.15.x"
