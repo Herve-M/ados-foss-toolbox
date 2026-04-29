@@ -24,7 +24,7 @@ Tool cache path for this extension:
 - macOS: `/Users/runner/hostedtoolcache/Oasdiff/{version}/{arch}`
 
 **Inputs:**
-- `version` (optional, default: `v3.x`) - Version specification (e.g., `v1.x`, `v1.2.3`)
+- `version` (optional, default: `v1.x`) - Version specification (e.g., `v1.x`, `v1.2.3`)
 - `checkLatest` (optional, default: `false`) - Always check for the latest available version
 
 **Outputs:**
