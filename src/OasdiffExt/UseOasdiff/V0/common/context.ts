@@ -95,7 +95,6 @@ export async function getExtensionContext(rootDir: string): Promise<IExtensionCo
                 return tl.getEndpointAuthorizationParameterRequired(gitHubConnection, 'AccessToken');
         default:
             tl.debug(`GitHub connection scheme ${githubEndpoint?.scheme} is not recognized & supported. Please use Token scheme.`);
-            console.dir(githubEndpoint);
             throw new Error(`GitHub connection scheme ${githubEndpoint?.scheme} is not recognized. Please use Token scheme.`);    
         }
     })();
