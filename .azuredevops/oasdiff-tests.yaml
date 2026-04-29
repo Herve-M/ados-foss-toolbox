@@ -31,38 +31,58 @@ jobs:
         clean: true
 
       - task: UseOasdiff@0
-        displayName: "Download latest v3.x"
+        displayName: "Download latest v1.x"
         continueOnError: true
         inputs:
           version: 'v1.x'
           checkLatest: true
 
       - task: OasdiffCLI@0
-        displayName: "Run Oasdiff Extension tests"
+        displayName: "Run Oasdiff diff tests"
         continueOnError: true
         inputs:
-          taskfile: 'tests/OasdiffExt/Taskfile.yml'
-          command: 'default'
+          command: 'diff'
+          baseSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml
+          revisionSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml
+          failOnDiff: true
+
+      - task: OasdiffCLI@0
+        displayName: "Run Oasdiff breaking tests"
+        continueOnError: true
+        inputs:
+          command: 'breaking'
+          baseSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml
+          revisionSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml
+          failOnDiff: true
+
+      - task: OasdiffCLI@0
+        displayName: "Run Oasdiff changelog tests"
+        continueOnError: true
+        inputs:
+          command: 'changelog'
+          baseSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml
+          revisionSpecPath: https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml
+          failOnDiff: true
 
       - task: UseOasdiff@0
-        displayName: "Download latest v1.x"
+        displayName: "Download latest v1.15.x"
         continueOnError: true
         inputs:
-          version: 'v1.11.x'
+          version: 'v1.15.x'
           checkLatest: true
 
       - task: UseOasdiff@0
-        displayName: "Find best local v1.11.x"
+        displayName: "Find best local v1.15.x"
         continueOnError: true
         inputs:
-          version: 'v1.11.x'
+          version: 'v1.15.x'
           checkLatest: false
 
       - task: UseOasdiff@0
-        displayName: "Find local v1.11.4"
+        displayName: "Find local v1.15.0"
         continueOnError: true
         inputs:
-          version: 'v1.11.4'
+          version: 'v1.15.0'
           checkLatest: false
 
       
