@@ -19,9 +19,9 @@ This Azure Pipelines extension provides task around [oasdiff](https://github.com
 Installs and caches the `oasdiff` CLI tool and makes it available in `PATH`, using official [azure-pipelines-tool-lib/Tool Installers](https://github.com/microsoft/azure-pipelines-tool-lib/blob/master/docs/overview.md) to use agent tool cache efficiently.
 
 Tool cache path for this extension: 
-- Windows: `C:\hostedtoolcache\windows\Oasdiff\{version}\{platform}`
-- Ubuntu: `/opt/hostedtoolcache/Oasdiff/{version}/platform}`
-- MacOs: `/Users/runner/hostedtoolcache/Oasdiff/{version}/platform}`
+- Windows: `C:\hostedtoolcache\windows\Oasdiff\{version}\{arch}`
+- Ubuntu: `/opt/hostedtoolcache/Oasdiff/{version}/{arch}`
+- macOS: `/Users/runner/hostedtoolcache/Oasdiff/{version}/{arch}`
 
 **Inputs:**
 - `version` (optional, default: `v3.x`) - Version specification (e.g., `v1.x`, `v1.2.3`)
