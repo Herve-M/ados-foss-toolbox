@@ -34,6 +34,7 @@ jobs:
         displayName: "Download latest v3.x"
         continueOnError: true
         inputs:
+          gitHubConnection: 'Herve-M'
           version: 'v3.x'
           checkLatest: true
 
@@ -48,6 +49,7 @@ jobs:
         displayName: "Download latest v3.39.x"
         continueOnError: true
         inputs:
+          gitHubConnection: 'Herve-M'
           version: 'v3.39.x'
           checkLatest: true
 
@@ -55,6 +57,7 @@ jobs:
         displayName: "Find best local v3.39.x"
         continueOnError: true
         inputs:
+          gitHubConnection: 'Herve-M'
           version: 'v3.39.x'
           checkLatest: false
 
@@ -62,6 +65,7 @@ jobs:
         displayName: "Find local v3.46.4"
         continueOnError: true
         inputs:
+          gitHubConnection: 'Herve-M'
           version: 'v3.46.4'
           checkLatest: false
 

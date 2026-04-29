@@ -11,6 +11,7 @@ export const Constants = {
     VarRepositoryId: 'Build.Repository.ID',
     VarToolDirectory: 'Agent.ToolsDirectory',
     // Task input
+    Input_GitHubConnection: 'gitHubConnection',
     Input_Version: 'version',
     Input_CheckLatest: 'checkLatest',
     // Task output
@@ -45,7 +46,8 @@ export interface ISettings {
     readonly GithubRepo: string,
     readonly Version: string,
     readonly CleanedVersion: string,
-    readonly CheckLatest: boolean
+    readonly CheckLatest: boolean,
+    readonly GithubAccessToken: string,
 }
 
 export interface ITask {
@@ -67,9 +69,36 @@ export async function getExtensionContext(rootDir: string): Promise<IExtensionCo
     const toolsDirectory = tl.getVariable(Constants.VarToolDirectory)!;
 
     // Settings
+    const gitHubConnection = tl.getInput(Constants.Input_GitHubConnection, true)!;
     const versionInput = tl.getInput(Constants.Input_Version)!;
     const checkLatestInput = tl.getBoolInput(Constants.Input_CheckLatest) ?? true;
     const cleanedVersion = semverExt.cleanVersion(versionInput);
+
+    // Github auth.
+    const githubEndpoint = tl.getEndpointAuthorization(gitHubConnection, true);
+    let accessToken: string | undefined;
+
+    if(isDebug){
+        console.dir(githubEndpoint);
+    }
+    
+    //NOTE: ADO task-lib protect secret's string and make octokit/auth-token helper throw error while checking if it is string type
+    switch (githubEndpoint?.scheme) {
+        //TODO: see how re-use other kind of scheme from ADO Ms ms-vss-endpoint extension
+        // case 'OAuth2': // "github"
+        // case 'InstallationToken': // "githubapp"      
+        //     accessToken = githubEndpoint.parameters['AccessToken'];
+        //     tl.debug(`GitHub connection access token obtained with scheme ${githubEndpoint.scheme}`);
+        //     break;
+        case 'Token':  // PAT
+            accessToken = tl.getEndpointAuthorizationParameterRequired(gitHubConnection, 'AccessToken');
+            tl.debug(`GitHub connection PAT obtained with scheme ${githubEndpoint.scheme}`);
+            break;
+        default:
+            tl.debug(`GitHub connection scheme ${githubEndpoint?.scheme} is not recognized & supported. Please use Token scheme.`);
+            console.dir(githubEndpoint);
+            throw new Error(`GitHub connection scheme ${githubEndpoint?.scheme} is not recognized. Please use Token scheme.`);    
+    }
 
     return {
         Environment: {
@@ -88,7 +117,8 @@ export async function getExtensionContext(rootDir: string): Promise<IExtensionCo
             GithubRepo: Constants.TaskGithubRepo,
             Version: versionInput,
             CleanedVersion: cleanedVersion,
-            CheckLatest: checkLatestInput
+            CheckLatest: checkLatestInput,
+            GithubAccessToken: accessToken
         } as const
     } as const;
 }

@@ -37,7 +37,8 @@ async function run() {
         let versionToGet: string | undefined;
 
         const githubClient = new Octokit({
-            userAgent: extContext.Task.GetUserAgent()
+            userAgent: extContext.Task.GetUserAgent(),
+            auth: extContext.Settings.GithubAccessToken
         });
 
         // Resolve the version to get
