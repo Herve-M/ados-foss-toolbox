@@ -65,24 +65,24 @@ jobs:
           failOnError: true
 
       - task: UseOasdiff@0
-        displayName: "Download latest v1.15.x"
+        displayName: "Download latest v1.13.x"
         continueOnError: true
         inputs:
-          version: 'v1.15.x'
+          version: 'v1.13.x'
           checkLatest: true
 
       - task: UseOasdiff@0
-        displayName: "Find best local v1.15.x"
+        displayName: "Find best local v1.13.x"
         continueOnError: true
         inputs:
-          version: 'v1.15.x'
+          version: 'v1.13.x'
           checkLatest: false
 
       - task: UseOasdiff@0
-        displayName: "Find local v1.15.0"
+        displayName: "Find local v1.13.5"
         continueOnError: true
         inputs:
-          version: 'v1.15.0'
+          version: 'v1.13.5'
           checkLatest: false
 
       
