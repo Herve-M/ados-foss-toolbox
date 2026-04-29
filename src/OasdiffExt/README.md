@@ -105,7 +105,7 @@ steps:
       revisionSpecPath: 'build/openapi/v1.0.yaml'
       outputFormat: 'markdown'
       outputFile: '$(Build.ArtifactStagingDirectory)/breaking-changes.md'
-      failOnDiff: true
+      failOnError: true
 ```
 
 ## License
