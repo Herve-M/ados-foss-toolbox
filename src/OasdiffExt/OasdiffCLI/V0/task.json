@@ -11,7 +11,7 @@
     "version": {
         "Major": 0,
         "Minor": 1,
-        "Patch": 0
+        "Patch": 6
     },
     "visibility": [
         "Build",
@@ -25,54 +25,79 @@
     "inputs": [
         {
             "name": "command",
-            "type": "string",
+            "type": "pickList",
+            "options": {
+                "breaking": "breaking",
+                "diff": "diff",
+                "changelog": "changelog"
+            },
             "label": "Command",
             "required": true,
-            "helpMarkDown": "The oasdiff command to run (e.g., 'diff', 'breaking')."
+            "helpMarkDown": "The oasdiff command to run (e.g., 'diff', 'breaking', 'changelog')."
         },
         {
             "name": "baseSpecPath",
-            "type": "filePath",
-            "label": "Base OpenAPI Spec",
+            "type": "string",
+            "label": "Base OpenAPI spec",
             "required": true,
             "helpMarkDown": "Path or URL to the base OpenAPI specification file."
         },
         {
             "name": "revisionSpecPath",
-            "type": "filePath",
-            "label": "Revision OpenAPI Spec",
+            "type": "string",
+            "label": "Revision OpenAPI spec",
             "required": true,
             "helpMarkDown": "Path or URL to the revision OpenAPI specification file."
         },
         {
             "name": "outputFormat",
-            "type": "string",
-            "label": "Output Format",
+            "label": "Output format",
             "required": false,
             "defaultValue": "yaml",
+            "type": "pickList",
+            "options": {
+                "githubactions": "githubactions",
+                "html": "html",
+                "json": "json",
+                "junit": "junit",
+                "markdown": "markdown",
+                "markup": "markup",
+                "singleline": "singleline",
+                "text": "text",
+                "yaml": "yaml",
+                "sarif": "sarif"
+            },
             "helpMarkDown": "Output format: json, yaml, html, markdown, etc."
         },
         {
             "name": "outputFile",
-            "type": "filePath",
+            "type": "string",
             "label": "Output File",
             "required": false,
             "helpMarkDown": "Path to write the diff report to (optional)."
         },
         {
-            "name": "failOnDiff",
+            "name": "failOnError",
             "type": "boolean",
-            "label": "Fail on Differences",
+            "label": "Fail on errors",
             "required": false,
             "defaultValue": "false",
-            "helpMarkDown": "Exit with error code if differences are found."
+            "helpMarkDown": "Exit with error code if errors are found."
         },
         {
             "name": "excludeElements",
             "type": "string",
-            "label": "Exclude Elements",
+            "label": "Exclude elements",
             "required": false,
-            "helpMarkDown": "Comma-separated list of paths to exclude from the diff."
+            "visibleRule": "command = 'diff'",
+            "helpMarkDown": "Comma-separated list of elements to exclude: description, endpoints, examples, extensions, summary, or title."
+        },
+        {
+            "name": "excludeExtensions",
+            "type": "string",
+            "label": "Exclude extensions",
+            "required": false,
+            "helpMarkDown": "Comma-separated list of OpenAPI Extension names to exclude from diff (e.g., x-internal)."
         }
     ],
     "outputVariables": [

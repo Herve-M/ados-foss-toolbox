@@ -1,86 +1,92 @@
-import * as path from 'path';
 import * as tl from 'azure-pipelines-task-lib/task';
 import * as tr from 'azure-pipelines-task-lib/toolrunner';
 import * as ctx from './common/context';
 
 async function run() {
-    try {
-        const extContext = await ctx.getExtensionContext(tl.resolve(__dirname));
+    const extContext = await ctx.getExtensionContext(tl.resolve(__dirname));
 
-        const toolRunOptions: tr.IExecOptions = {
-            cwd: extContext.Environment.RepositoryPath
-        };
+    const toolRunOptions: tr.IExecOptions = {
+        cwd: extContext.Environment.RepositoryPath
+    };
 
-        // Locate the oasdiff binary
-        const toolPath: string = tl.which(extContext.Settings.BinaryName, true);
+    const toolPath: string = tl.which(extContext.Settings.BinaryName, true);
+    
+    if (extContext.Environment.IsDebug) {
+        tl.debug(`Executing oasdiff tool at: ${toolPath}`);
+        tl.debug(`Working directory: ${toolRunOptions.cwd}`);
         
-        if (extContext.Environment.IsDebug) {
-            tl.debug(`Executing oasdiff tool at: ${toolPath}`);
-            tl.debug(`Working directory: ${toolRunOptions.cwd}`);
-            tl.debug(`Command: ${extContext.Settings.Command}`);
-            tl.debug(`Base spec: ${extContext.Settings.BaseSpecPath}`);
-            tl.debug(`Revision spec: ${extContext.Settings.RevisionSpecPath}`);
-            
-            // Show version info when debugging
-            await tl
-                .tool(toolPath)
-                .line("--version")
-                .execAsync(toolRunOptions);
-        }
-
-        // Build the CLI command
-        let tool: tr.ToolRunner = tl
+        await tl
             .tool(toolPath)
-            .arg(extContext.Settings.Command)
-            .arg(extContext.Settings.BaseSpecPath)
-            .arg(extContext.Settings.RevisionSpecPath);
+            .line("--version")
+            .execAsync(toolRunOptions);
+    }
 
-        // Add format option
-        if (extContext.Settings.OutputFormat) {
-            tool = tool.arg(['--format', extContext.Settings.OutputFormat]);
+    // Build the CLI command
+    let tool: tr.ToolRunner = tl
+        .tool(toolPath)
+        .arg(extContext.Settings.Command)
+        .arg(extContext.Settings.BaseSpecPath)
+        .arg(extContext.Settings.RevisionSpecPath);
+
+    // Execution flags options
+    if (extContext.Settings.OutputFormat) {
+        tool = tool.arg(['--format', extContext.Settings.OutputFormat]);
+    }
+
+    if (extContext.Settings.FailOnError) {
+        switch (extContext.Settings.Command) {
+            case 'breaking':
+            case 'changelog':
+                tool = tool.arg(['--fail-on', 'ERR']);
+                break;
+            case 'diff':
+                tool = tool.arg('--fail-on-diff');
+                break;
+            default:
+                tl.warning(`Unexpected command: ${extContext.Settings.Command}. The fail on error option may not work as expected.`);
         }
+    }
 
-        // Add output file option
-        if (extContext.Settings.OutputFile) {
-            tool = tool.arg(['--output-file', extContext.Settings.OutputFile]);
+    if (extContext.Settings.Command === 'diff' && extContext.Settings.ExcludeElements) {
+        tool = tool.arg(['--exclude-elements', extContext.Settings.ExcludeElements]);
+    }
+
+    if (extContext.Settings.ExcludeExtensions) {
+        tool = tool.arg(['--exclude-extensions', extContext.Settings.ExcludeExtensions]);
+    }
+
+    // Execute the tool
+    //NOTE: using execSync instead of execAsync to avoid stream handling 
+    const execSyncResult = tool.execSync(toolRunOptions);
+
+    tl.setTaskVariable(ctx.Constants.Output_ToolPath, toolPath, false);
+    tl.setTaskVariable(ctx.Constants.Output_ExitCode, execSyncResult.code.toString(), false);
+    
+    if (extContext.Settings.OutputFile) {
+        tl.writeFile(extContext.Settings.OutputFile, execSyncResult.stdout, 'utf8');
+        tl.setTaskVariable(ctx.Constants.Output_ReportPath, extContext.Settings.OutputFile, false);
+
+        // Ease use of SARIF SAST Scans Tab (sariftools.scans)
+        if(extContext.Settings.Command === 'breaking' && extContext.Settings.OutputFormat === 'sarif') {
+            tl.writeFile(`${extContext.Environment.ArtifactStagingDirectory}/CodeAnalysisLogs/api-breaking.sarif`, execSyncResult.stdout, 'utf8');
         }
+    }
 
-        // Add fail-on-diff flag
-        if (extContext.Settings.FailOnDiff) {
-            tool = tool.arg('--fail-on-diff');
-        }
-
-        // Add exclude elements option
-        if (extContext.Settings.ExcludeElements) {
-            tool = tool.arg(['--exclude-elements', extContext.Settings.ExcludeElements]);
-        }
-
-        // Log the command being executed
-        if (extContext.Environment.IsDebug) {
-            tl.debug(`CLI invocation: ${extContext.Settings.BinaryName} ${extContext.Settings.Command} ${extContext.Settings.BaseSpecPath} ${extContext.Settings.RevisionSpecPath}`);
-        }
-
-        // Execute the tool
-        const runReturnCode = await tool.execAsync(toolRunOptions);
-
-        // Set output variables
-        tl.setTaskVariable(ctx.Constants.Output_ToolPath, toolPath, false);
-        tl.setTaskVariable(ctx.Constants.Output_ExitCode, runReturnCode.toString(), false);
-        
-        if (extContext.Settings.OutputFile) {
-            tl.setTaskVariable(ctx.Constants.Output_ReportPath, extContext.Settings.OutputFile, false);
-        }
-
-        // Check exit code
-        if (runReturnCode !== 0 && extContext.Settings.FailOnDiff) {
-            tl.setResult(tl.TaskResult.Failed, `oasdiff exited with code: ${runReturnCode}`, true);
-        } else {
-            tl.setResult(tl.TaskResult.Succeeded, `oasdiff completed with exit code: ${runReturnCode}`, true);
-        }
-    } catch (err) {
-        const message = err instanceof Error ? err.message : String(err);
-        tl.setResult(tl.TaskResult.Failed, message, true);
+    // Check exit code
+    if (execSyncResult.code !== 0 && extContext.Settings.FailOnError) {
+        tl.setResult(tl.TaskResult.Failed, `oasdiff exited with code: ${execSyncResult.code}`, true);
+    } else {
+        tl.setResult(tl.TaskResult.Succeeded, `oasdiff completed with exit code: ${execSyncResult.code}`, true);
     }
 }
 
-run();
+void run()
+    .catch((error: unknown) => {
+        if (error instanceof Error) {
+            tl.error(error.message);
+            tl.setResult(tl.TaskResult.Failed, error.message, true);
+        } else {
+            tl.setResult(tl.TaskResult.Failed, 'An unknown error occurred', true);
+            console.dir(error);
+        }
+    });

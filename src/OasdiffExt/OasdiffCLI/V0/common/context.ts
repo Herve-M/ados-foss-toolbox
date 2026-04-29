@@ -9,6 +9,7 @@ export const Constants = {
     VarProjectId: 'System.TeamProjectId',
     VarRepositoryId: 'Build.Repository.ID',
     VarRepositoryPath: 'Build.Repository.LocalPath',
+    VarArtifactStagingDirectoryPath: 'Build.ArtifactStagingDirectory',
     VarToolDirectory: 'Agent.ToolsDirectory',
     // Task input
     Input_Command: 'command',
@@ -16,8 +17,9 @@ export const Constants = {
     Input_RevisionSpecPath: 'revisionSpecPath',
     Input_OutputFormat: 'outputFormat',
     Input_OutputFile: 'outputFile',
-    Input_FailOnDiff: 'failOnDiff',
+    Input_FailOnError: 'failOnError',
     Input_ExcludeElements: 'excludeElements',
+    Input_ExcludeExtensions: 'excludeExtensions',
     // Task output
     Output_ToolPath: 'ToolPath',
     Output_ExitCode: 'ExitCode',
@@ -46,6 +48,7 @@ export interface IEnvironment {
     readonly RepositoryId: string,
     readonly RepositoryPath: string,
     readonly ToolsDirectory: string,
+    readonly ArtifactStagingDirectory: string,
 }
 
 export interface ISettings {
@@ -55,8 +58,9 @@ export interface ISettings {
     readonly RevisionSpecPath: string,
     readonly OutputFormat: string,
     readonly OutputFile: string | undefined,
-    readonly FailOnDiff: boolean,
+    readonly FailOnError: boolean,
     readonly ExcludeElements: string | undefined,
+    readonly ExcludeExtensions: string | undefined,
 }
 
 export interface ITask {
@@ -75,6 +79,7 @@ export async function getExtensionContext(rootDir: string): Promise<IExtensionCo
     const repositoryId = tl.getVariable(Constants.VarRepositoryId)!;
     const repositoryPath = tl.getVariable(Constants.VarRepositoryPath)!;
     const toolsDirectory = tl.getVariable(Constants.VarToolDirectory)!;
+    const artifactStagingDirectory = tl.getVariable(Constants.VarArtifactStagingDirectoryPath)!;
 
     // Settings
     const binaryName = Constants.BinaryNameMap[os.platform()] ?? undefined;
@@ -85,9 +90,10 @@ export async function getExtensionContext(rootDir: string): Promise<IExtensionCo
     const baseSpecPath = tl.getInput(Constants.Input_BaseSpecPath, true)!;
     const revisionSpecPath = tl.getInput(Constants.Input_RevisionSpecPath, true)!;
     const outputFormat = tl.getInput(Constants.Input_OutputFormat) ?? 'yaml';
-    const outputFile = tl.getPathInput(Constants.Input_OutputFile, false);
-    const failOnDiff = tl.getBoolInput(Constants.Input_FailOnDiff, false);
+    const outputFile = tl.getInput(Constants.Input_OutputFile, false);
+    const failOnError = tl.getBoolInput(Constants.Input_FailOnError, false);
     const excludeElements = tl.getInput(Constants.Input_ExcludeElements);
+    const excludeExtensions = tl.getInput(Constants.Input_ExcludeExtensions);
 
     return {
         Environment: {
@@ -99,6 +105,7 @@ export async function getExtensionContext(rootDir: string): Promise<IExtensionCo
             RepositoryId: repositoryId,
             RepositoryPath: repositoryPath,
             ToolsDirectory: toolsDirectory,
+            ArtifactStagingDirectory: artifactStagingDirectory,
         } as const,
         Task: getTaskInformation(rootDir),
         Settings: {
@@ -108,8 +115,9 @@ export async function getExtensionContext(rootDir: string): Promise<IExtensionCo
             RevisionSpecPath: revisionSpecPath,
             OutputFormat: outputFormat,
             OutputFile: outputFile,
-            FailOnDiff: failOnDiff,
+            FailOnError: failOnError,
             ExcludeElements: excludeElements,
+            ExcludeExtensions: excludeExtensions,
         } as const
     } as const;
 }
