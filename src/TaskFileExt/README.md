@@ -19,6 +19,7 @@ steps:
   - task: UseTaskFile@0
     name: setupTask
     inputs:
+      gitHubConnection: 'my-service-connection-for-github'
       version: v3.x
       checkLatest: false
   - bash: >
@@ -48,6 +49,7 @@ Tool cache path for this extension:
 
 Parameters:
 
+- `gitHubConnection` (string): Service connection for GitHub
 - `version` (string, default: `v3.x`): Version spec to install (examples: `3.x`, `3.47.x`).
 - `checkLatest` (boolean, default: `false`): Always query GitHub for the latest matching version.
 
