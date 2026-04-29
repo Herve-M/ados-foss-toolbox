@@ -1,6 +1,6 @@
 # Task - The Modern Task Runner for Azure DevOps
 
-This Azure Pipelines extension provides task around [task](https://taskfile.dev/):
+This Azure Pipelines extension provides tasks for [task](https://taskfile.dev/):
 
 - `UseTaskFile`: Install `task` on the agent.
 - `TaskFileCLI`: Run one or more tasks from your `Taskfile.yml`.

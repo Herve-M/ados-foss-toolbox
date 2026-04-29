@@ -1,9 +1,9 @@
 # oasdiff Azure Pipelines Extension
 
-This Azure Pipelines extension provides task around [oasdiff](https://github.com/oasdiff/oasdiff): 
+This Azure Pipelines extension provides tasks for [oasdiff](https://github.com/oasdiff/oasdiff):
 
 - `UseOasdiff`: Install `oasdiff` on the agent.
-- `OasdiffCLI`: Run oasdiff
+- `OasdiffCLI`: Run oasdiff commands
 
 ## Disclaimer
 
