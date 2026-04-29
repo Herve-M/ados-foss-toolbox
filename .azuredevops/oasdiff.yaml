@@ -2,7 +2,7 @@ trigger:
   branches:
     include:
       - main
-      - refs/tags/*
+      - refs/tags/oasdiff-*
   paths:
     include:
       - src/OasdiffExt/*
