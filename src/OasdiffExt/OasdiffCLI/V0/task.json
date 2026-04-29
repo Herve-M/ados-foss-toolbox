@@ -79,10 +79,10 @@
         {
             "name": "failOnError",
             "type": "boolean",
-            "label": "Fail on errors",
+            "label": "Fail on diffs/errors",
             "required": false,
             "defaultValue": "false",
-            "helpMarkDown": "Exit with error code if errors are found."
+            "helpMarkDown": "Exit with an error code when differences are found for the 'diff' command, or when errors are found for other commands."
         },
         {
             "name": "excludeElements",
