@@ -1,0 +1,89 @@
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+      - releases/*
+  paths:
+    include:
+      - src/OasdiffExt/**
+
+name: oasdiff-extensions-tests
+
+jobs:
+  - job: Run_Tests
+    strategy:
+      matrix:
+        Windows:
+          vmImage: 'windows-latest'
+        Linux:
+          vmImage: 'ubuntu-latest'
+        Mac:
+          vmImage: 'macOS-latest'
+    pool:
+      vmImage: $(vmImage)
+    displayName: "Run Oasdiff Extension Tests"
+    variables:
+      System.Debug: true
+    steps:
+      - checkout: self
+        clean: true
+
+      - task: UseOasdiff@0
+        displayName: "Download latest v1.x"
+        continueOnError: true
+        inputs:
+          version: 'v1.x'
+          checkLatest: true
+
+      - task: OasdiffCLI@0
+        displayName: "Run Oasdiff diff tests"
+        continueOnError: true
+        inputs:
+          command: 'diff'
+          baseSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml'
+          revisionSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml'
+          failOnError: true
+
+      - task: OasdiffCLI@0
+        displayName: "Run Oasdiff breaking tests"
+        continueOnError: true
+        inputs:
+          command: 'breaking'
+          baseSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml'
+          revisionSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml'
+          failOnError: true
+
+      - task: OasdiffCLI@0
+        displayName: "Run Oasdiff changelog tests"
+        continueOnError: true
+        inputs:
+          command: 'changelog'
+          baseSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test1.yaml'
+          revisionSpecPath: 'https://raw.githubusercontent.com/oasdiff/oasdiff/main/data/openapi-test2.yaml'
+          failOnError: true
+
+      - task: UseOasdiff@0
+        displayName: "Download latest v1.13.x"
+        continueOnError: true
+        inputs:
+          version: 'v1.13.x'
+          checkLatest: true
+
+      - task: UseOasdiff@0
+        displayName: "Find best local v1.13.x"
+        continueOnError: true
+        inputs:
+          version: 'v1.13.x'
+          checkLatest: false
+
+      - task: UseOasdiff@0
+        displayName: "Find local v1.13.5"
+        continueOnError: true
+        inputs:
+          version: 'v1.13.5'
+          checkLatest: false
+
+      
+

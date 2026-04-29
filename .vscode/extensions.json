@@ -2,6 +2,8 @@
     "recommendations": [
         "ms-azure-devops.azure-pipelines",
         "redhat.vscode-yaml",
-        "esbenp.prettier-vscode"
+        "esbenp.prettier-vscode",
+        "darkriszty.markdown-table-prettify",
+        "yzhang.markdown-all-in-one"
     ]
 }

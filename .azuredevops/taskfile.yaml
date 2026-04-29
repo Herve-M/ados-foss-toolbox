@@ -2,7 +2,7 @@ trigger:
   branches:
     include:
       - main
-      - refs/tags/*
+      - refs/tags/task-*
   paths:
     include:
       - src/TaskFileExt/*

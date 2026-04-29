@@ -6,9 +6,11 @@
 	"customizations": {
 		"vscode": {
 			"extensions": [
-				"prettier.prettier-vscode",
+				"esbenp.prettier-vscode",
 				"ms-azure-devops.azure-pipelines",
-				"redhat.vscode-yaml"
+				"redhat.vscode-yaml",
+				"darkriszty.markdown-table-prettify",
+				"yzhang.markdown-all-in-one"
 			]
 		}
 	},
