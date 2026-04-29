@@ -33,7 +33,7 @@ Tool cache path for this extension:
 
 ### OasdiffCLI
 
-Executes oasdiff command arround an/multiple OpenAPI specifications.
+Executes oasdiff command around an/multiple OpenAPI specifications.
 
 **Inputs:**
 - `command` (required) - Command to run (`diff`, `breaking`, `changelog`)
