@@ -33,12 +33,8 @@ jobs:
             build-mode: none
     steps:
       - uses: actions/checkout@v6
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v6
         with:
-          node-version: 20.x
-          check-latest: true
+          lfs: false
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
@@ -46,14 +42,12 @@ jobs:
           languages: '${{ matrix.language }}'
           build-mode: '${{ matrix.build-mode }}'
           config: |
+            paths:
+              - src
             paths-ignore:
-              - '**/node_modules'               
-
-      - run: 'npm ci --no-audit --no-progress'
-
-      - run: 'npm run init:ci'
-
-      - run: 'npm run build:ci'
+              - '**/node_modules'
+              - '**/dist'
+              - '**/tests'
       
       - name: Initialize CodeQL
         uses: github/codeql-action/analyze@v4
