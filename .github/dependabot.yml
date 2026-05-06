@@ -30,11 +30,5 @@ updates:
       monorepo-dependencies:
         group-by: dependency-name
     ignore:
-    - dependency-name: "azure-pipelines-task-lib"
-      update-types: [ "version-update:semver-major" ]
-    - dependency-name: "azure-pipelines-tool-lib"
-      update-types: [ "version-update:semver-major" ]
-    - dependency-name: "@types/node"
-      update-types: [ "version-update:semver-major" ]
-    - dependency-name: "semver"
+    - dependency-name: "*"
       update-types: [ "version-update:semver-major" ]
