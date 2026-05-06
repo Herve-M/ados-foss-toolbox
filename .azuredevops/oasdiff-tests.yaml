@@ -8,6 +8,10 @@ pr:
   paths:
     include:
       - src/OasdiffExt/**
+    exclude:
+      - .github/**
+      - .devcontainer/**
+      - .vscode/**
 
 name: oasdiff-extensions-tests
 

@@ -9,6 +9,10 @@ pr:
   paths:
     include:
       - src/TaskFileExt/*
+    exclude:
+      - .github/**
+      - .devcontainer/**
+      - .vscode/**
 
 name: taskfile-extensions-pr
 
